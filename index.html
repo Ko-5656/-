@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>カレンダー</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="app-header">
+      <div class="nav">
+        <button id="prevBtn" class="nav-btn" aria-label="前の月">‹</button>
+        <h1 id="title" class="title">2026年6月</h1>
+        <button id="nextBtn" class="nav-btn" aria-label="次の月">›</button>
+      </div>
+      <button id="todayBtn" class="today-btn">今日</button>
+    </header>
+
+    <div class="weekdays">
+      <div class="weekday sun">日</div>
+      <div class="weekday">月</div>
+      <div class="weekday">火</div>
+      <div class="weekday">水</div>
+      <div class="weekday">木</div>
+      <div class="weekday">金</div>
+      <div class="weekday sat">土</div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <!-- 予定モーダル -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-box">
+      <h2 id="modalDate" class="modal-date"></h2>
+
+      <ul id="eventList" class="event-list"></ul>
+
+      <form id="eventForm" class="event-form">
+        <input type="text" id="eventInput" class="event-input"
+               placeholder="予定を入力..." autocomplete="off" maxlength="100">
+        <button type="submit" class="add-btn">追加</button>
+      </form>
+
+      <button id="closeBtn" class="close-btn">閉じる</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
