@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>毎日ネタ帳 - YouTube動画アイデアジェネレーター</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>📹 毎日ネタ帳</h1>
+      <p class="tagline">毎日ひとつ、YouTube動画のネタを届けます</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="control-group">
+        <label for="genre-select">ジャンル</label>
+        <select id="genre-select">
+          <option value="all">おまかせ(全ジャンル)</option>
+        </select>
+      </div>
+      <button id="shuffle-btn" class="btn primary">🔀 別のネタを見る</button>
+      <button id="history-toggle" class="btn ghost">🗂 履歴・お気に入り</button>
+    </section>
+
+    <section class="today-section">
+      <h2 class="section-title">今日のネタ <span id="today-date"></span></h2>
+      <div id="today-card" class="card-slot"></div>
+    </section>
+
+    <section class="more-section">
+      <h2 class="section-title">追加のネタ</h2>
+      <div id="extra-cards" class="card-list"></div>
+    </section>
+
+    <aside id="history-panel" class="history-panel hidden">
+      <div class="history-header">
+        <h2>履歴・お気に入り</h2>
+        <button id="history-close" class="btn ghost small">閉じる</button>
+      </div>
+      <div class="history-tabs">
+        <button class="tab-btn active" data-tab="favorites">⭐ お気に入り</button>
+        <button class="tab-btn" data-tab="days">📅 過去のネタ</button>
+      </div>
+      <div id="favorites-list" class="history-list"></div>
+      <div id="days-list" class="history-list hidden"></div>
+      <button id="clear-data" class="btn danger small">全データを削除</button>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="site-footer">
+    <p>データはブラウザ内(localStorage)にのみ保存されます。</p>
+  </footer>
+
+<script src="script.js"></script>
+</body>
+</html>
